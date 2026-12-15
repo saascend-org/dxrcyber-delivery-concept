@@ -3,7 +3,7 @@ import pathlib
 B = pathlib.Path(__file__).parent
 S = B / 'src'
 page = (S / 'page.html').read_text()
-for marker, f in (('/*CSS*/', 'style.css'), ('/*DATA*/', 'data.js'), ('/*APP*/', 'app.js')):
+for marker, f in (('/*CSS*/', 'style.css'), ('/*DATA*/', 'data.js'), ('/*APP*/', 'app.js'), ('/*TOUR*/', 'tour.js')):
     assert marker in page, marker
     page = page.replace(marker, (S / f).read_text())
 (B / 'index.plain.html').write_text(page)
